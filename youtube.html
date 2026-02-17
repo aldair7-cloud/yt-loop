@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YT Loop Playlist</title>
+  <style>
+    html, body { margin:0; padding:0; width:100%; height:100%; background:#000; overflow:hidden; }
+    #player { width:100%; height:100%; }
+  </style>
+</head>
+<body>
+  <div id="player"></div>
+
+  <script>
+    // IDs en el orden que quieres rotar
+    const playlist = ['NmEyGiaqm7k', 'zRIbf6JqkNc']; 
+    let index = 0;
+    let player;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: playlist[index],
+        playerVars: {
+          autoplay: 1,
+          controls: 0,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onStateChange: onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerStateChange(e) {
+      if (e.data === YT.PlayerState.ENDED) {
+        index = (index + 1) % playlist.length;
+        player.loadVideoById(playlist[index]);
+      }
+    }
+
+    // Carga API
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+  </script>
+</body>
+</html>
